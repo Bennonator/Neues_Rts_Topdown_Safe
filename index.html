@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#171a16">
+  <title>IRON FRONT — Taktische Operationen</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="battlefield" aria-label="Taktisches Schlachtfeld"></canvas>
+    <div id="grain" aria-hidden="true"></div>
+
+    <section id="mainMenu" class="screen menu-screen">
+      <div class="menu-shade"></div>
+      <header class="brand"><div class="brand-mark">IF</div><div><span class="eyebrow">EUROPA · 1944</span><h1>IRON <em>FRONT</em></h1><p>TAKTISCHE OPERATIONEN</p></div></header>
+      <div class="menu-copy"><span class="eyebrow rust">NORMANDIE · SEKTOR 07</span><h2>Der nächste<br>Schritt gehört uns.</h2><p>Führe deinen Trupp durch ein umkämpftes Gebiet. Halte die Stellung, sichere Vorräte und dränge den Gegner zurück.</p>
+        <button class="primary wide" data-screen="missions"><span>▶</span> EINSATZ STARTEN</button>
+        <button class="secondary wide" data-screen="arsenal">✚&nbsp; ARSENAL / EINHEITEN-LEXIKON</button>
+        <button class="secondary wide" data-screen="settings">⚙&nbsp; EINSTELLUNGEN</button>
+      </div>
+      <footer class="menu-footer"><span>FIELD COMMAND · 1944</span><span>OPERATION OVERLORD</span><span>v1.0.44</span></footer>
+      <div class="burning-tag"><i></i> KONTAKT IM OSTEN</div>
+    </section>
+
+    <section id="missions" class="screen panel-screen hidden">
+      <header class="panel-head"><button class="back" data-screen="mainMenu">←</button><div><span class="eyebrow">OPERATIONSZENTRALE</span><h2>Einsatz auswählen</h2></div><div class="head-status"><i></i> VERBINDUNG STABIL</div></header>
+      <div class="mission-layout">
+        <div class="mission-map-wrap"><div class="map-title"><span>SEKTORKARTE · NORMANDIE</span><span>50° 24′ N / 01° 10′ W</span></div><div class="mission-map" id="missionMap">
+          <div class="map-road"></div><div class="map-river"></div><div class="map-village">ST. LÔ</div><div class="map-forest f1"></div><div class="map-forest f2"></div><div class="map-contour c1"></div><div class="map-contour c2"></div>
+          <button class="marker selected" data-mission="ruins"><i>1</i><span>VORSTOSS</span></button><button class="marker marker2" data-mission="crossroad"><i>2</i><span>HINTERHALT</span></button><button class="marker marker3" data-mission="defense"><i>3</i><span>STELLUNG</span></button><div class="map-compass">N<br>▲</div><div class="map-legend"><i></i> US-STELLUNG <b></b> FEINDKONTAKT</div>
+        </div><div class="map-caption"><span>▲ ALLIIERTE BEWEGUNG</span><span>DATEN: 06. JUNI 1944</span></div></div>
+        <article class="briefing"><div class="briefing-top"><span class="eyebrow rust" id="missionCode">MISSION 01 · OFFENSIVE</span><span class="difficulty">★ ★ ☆ <small>MITTEL</small></span></div><h3 id="missionTitle">Vorstoß in die Ruinen</h3><p class="briefing-text" id="missionText">Ein deutsches Vorauskommando hält die zerstörte Ortschaft. Durchbrechen Sie die Verteidigung und sichern Sie den Kreuzungsbereich.</p><div class="briefing-rule"></div><div class="brief-stats"><div><small>STARTRESSOURCEN</small><strong id="briefResources">480 <i>RP</i></strong></div><div><small>GEMELDETE FEINDE</small><strong id="briefEnemy">Infanterie · Panzer</strong></div><div><small>WETTER / ZEIT</small><strong>Bewölkt · 08:40</strong></div></div><div class="objective"><span>AUFTRAG</span><strong id="briefObjective">Sichere den Marktplatz</strong></div><button id="startMission" class="primary begin">EINSATZ BEGINNEN <span>→</span></button><p class="briefing-note">TIPP: Halte eine Einheit gedrückt, um sie auszuwählen.</p></article>
+      </div>
+    </section>
+
+    <section id="arsenal" class="screen panel-screen hidden">
+      <header class="panel-head"><button class="back" data-screen="mainMenu">←</button><div><span class="eyebrow">FELDHANDBUCH · 1944</span><h2>Arsenal &amp; Einheiten</h2></div><div class="head-status">10 EINTRÄGE</div></header>
+      <div class="arsenal-filters"><button class="filter active" data-filter="all">ALLE</button><button class="filter" data-filter="us">USA</button><button class="filter" data-filter="de">DEUTSCHLAND</button><span></span><button class="filter" data-filter="infantry">INFANTERIE</button><button class="filter" data-filter="tank">PANZER</button></div>
+      <div class="arsenal-layout"><div class="unit-list" id="unitList"></div><div class="unit-preview"><div class="preview-head"><span>TOP-DOWN · 90°</span><span class="preview-id">UNIT / 01</span></div><canvas id="previewCanvas" width="420" height="320"></canvas><div class="preview-name"><span class="faction-dot"></span><div><h3 id="unitName">US Rifleman</h3><small id="unitRole">INFANTERIE · USA</small></div></div><p id="unitDesc">Disziplinierter Schütze mit dem zuverlässigen M1 Garand.</p></div><div class="unit-stats"><span class="eyebrow">FELDDATEN</span><div class="stat-line"><span>LEBENSKRAFT</span><strong id="statHp">100</strong></div><div class="stat-line"><span>GESCHWINDIGKEIT</span><strong id="statSpeed">3.4 m/s</strong></div><div class="stat-line"><span>BEWAFFNUNG</span><strong id="statWeapon">M1 Garand</strong></div><div class="stat-line armor"><span>FRONTPANZERUNG</span><strong id="statFront">—</strong></div><div class="stat-line armor"><span>SEITENPANZERUNG</span><strong id="statSide">—</strong></div><div class="stat-line armor"><span>HECKPANZERUNG</span><strong id="statRear">—</strong></div><div class="range-box"><span>WIRKUNGSBEREICH</span><strong id="statRange">240 m</strong><div class="range-track"><i></i></div></div></div></div>
+    </section>
+
+    <section id="settings" class="screen panel-screen hidden">
+      <header class="panel-head"><button class="back" data-screen="mainMenu">←</button><div><span class="eyebrow">FELDKONFIGURATION</span><h2>Einstellungen</h2></div></header><div class="settings-card"><h3>Anzeige &amp; Steuerung</h3><p>Für das beste Spielerlebnis wird Querformat empfohlen. Touch-Steuerung ist automatisch aktiviert.</p><label class="setting-row"><span>Bildschirm-Effekte</span><input id="effectsToggle" type="checkbox" checked><b></b></label><label class="setting-row"><span>Einheiten-Labels</span><input id="labelsToggle" type="checkbox" checked><b></b></label><div class="setting-row"><span>Grafikauflösung</span><strong>Automatisch · devicePixelRatio</strong></div><button class="secondary" data-screen="mainMenu">ZURÜCK ZUM HAUPTMENÜ</button></div>
+    </section>
+
+    <section id="gameOver" class="screen overlay-screen hidden"><div class="result-card"><span class="eyebrow rust">OPERATION ABGESCHLOSSEN</span><h2 id="resultTitle">STELLUNG GESICHERT</h2><p id="resultText">Der Sektor ist unter alliierter Kontrolle.</p><button class="primary" id="continueBtn">WEITER</button></div></section>
+
+    <div id="gameHud" class="hud hidden">
+      <div class="hud-top-left"><button id="pauseBtn" class="hud-button">Ⅱ</button><div class="resource-chip"><span>◆</span><strong id="resourceCount">480</strong><small>RP</small></div><div class="objective-chip"><small>AUFTRAG</small><strong id="objectiveLabel">MARKTPLATZ SICHERN</strong></div></div>
+      <div class="hud-top-right"><button id="multiBtn" class="hud-button compact">▧ <span>MEHRFACH</span></button><button id="directBtn" class="hud-button compact">◎ <span>DIRECT CONTROL</span></button></div>
+      <div id="selectionInfo" class="selection-info hidden"><span class="selection-symbol">✦</span><div><strong id="selectedName">US Rifleman</strong><small id="selectedHealth">100 / 100 HP</small></div><div class="health-track"><i id="selectedHealthBar"></i></div></div>
+      <div class="action-buttons hidden" id="actionButtons"><button id="stanceBtn" class="action-btn"><b>⌄</b><span>HALTUNG</span></button><button id="grenadeBtn" class="action-btn"><b>✳</b><span>GRANATE <i id="grenadeCount">2</i></span></button><button id="medicBtn" class="action-btn"><b>✚</b><span>VERBAND</span></button></div>
+      <div class="reinforcement" id="reinforcement"><button class="reinforce-toggle" id="reinforceToggle"><b>＋</b> VERSTÄRKUNG <i>⌃</i></button><div class="reinforce-categories hidden" id="reinforceCategories"><button data-category="infantry">INFANTERIE</button><button data-category="tank">PANZER</button><button data-category="support">UNTERSTÜTZUNG</button></div><div class="reinforce-units hidden" id="reinforceUnits"></div></div>
+      <div class="minimap"><canvas id="miniCanvas" width="160" height="110"></canvas><span>SEKTOR 07</span></div>
+      <div id="directControls" class="direct-controls hidden"><button id="leaveDirect" class="leave-direct">← DIRECT CONTROL VERLASSEN</button><div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-knob" id="joyKnob"></div></div><button id="fireBtn" class="fire-button">FIRE</button></div>
+      <div id="pausePanel" class="pause-panel hidden"><div class="pause-card"><span class="eyebrow">IRON FRONT · 1944</span><h2>PAUSE</h2><button class="primary" id="resumeBtn">EINSATZ FORTSETZEN</button><button class="secondary" id="quitBtn">ZUM HAUPTMENÜ</button></div></div>
+      <div class="toast hidden" id="toast"></div>
+      <div class="control-hint" id="controlHint">ANTIPPEN: AUSWÄHLEN <b>·</b> FELD: BEWEGEN</div>
+    </div>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>
